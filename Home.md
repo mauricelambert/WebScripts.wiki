@@ -22,7 +22,7 @@ This package implements a web server to run scripts or executables from the comm
 
 ### Examples
 
- - [Deployment (using virtual environment and NGINX as proxy HTTPS)](https://github.com/mauricelambert/WebScripts/wiki/Deployment)
+ - [Deployment](https://github.com/mauricelambert/WebScripts/wiki/Deployment)
  - [Add a bash script (for authentication)](https://github.com/mauricelambert/WebScripts/wiki/Add-Script)
  - [Add a module](https://github.com/mauricelambert/WebScripts/wiki/Add-Module)
  - [Make a custom API client](https://github.com/mauricelambert/WebScripts/wiki/API-Client)
@@ -34,12 +34,18 @@ This package implements a web server to run scripts or executables from the comm
  - [commons](https://mauricelambert.github.io/info/python/code/WebScripts/commons.html)
  - [utils](https://mauricelambert.github.io/info/python/code/WebScripts/utils.html)
  - [Errors](https://mauricelambert.github.io/info/python/code/WebScripts/Errors.html)
- - [Default Database Manager](https://mauricelambert.github.io/info/python/code/WebScripts/manage_defaults_databases.py.html)
+ - [Default Database Manager](https://mauricelambert.github.io/info/python/code/WebScripts/manage_defaults_databases.html)
+ - [Default Upload Manager](https://mauricelambert.github.io/info/python/code/WebScripts/uploads_management.html)
 
 ## Links
  - [Pypi](https://pypi.org/project/WebScripts)
  - [Github](https://github.com/mauricelambert/WebScripts)
- - [Python executable](https://mauricelambert.github.io/python/code/WebScripts.pyz)
+
+## Pictures
+
+![Index page (dark)](https://mauricelambert.github.io/info/python/code/WebScripts/images/WebScripts_dark_mode_index.JPG "Index page (dark)")
+![Text script (dark)](https://mauricelambert.github.io/info/python/code/WebScripts/images/WebScripts_dark_mode_script_text.JPG "Text script (dark)")
+![HTML script (light)](https://mauricelambert.github.io/info/python/code/WebScripts/images/WebScripts_light_mode_script_html.JPG "HTML script (light)")
 
 ## License
 Licensed under the [GPL, version 3](https://www.gnu.org/licenses/).
