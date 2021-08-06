@@ -58,7 +58,7 @@ WebScripts
 
 ## First connection
 
-To log in for the first time, use the `Admin` account (username: `Admin`, password: `Admin`). I recommend changing the password **immediately**.
+To log in for the first time, use the `Admin` account (username: `Admin`, password: `Admin`). I recommend changing the password **immediately**. The `Admin` account is restricted on `192.168.*`, `172.16.*`,`10.*` and `127.0.*` (private network and localhost) by default.
 
 ## License
 Licensed under the [GPL, version 3](https://www.gnu.org/licenses/).
