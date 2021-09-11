@@ -45,20 +45,10 @@ Optional on Windows:
 python3 -m pip install WebScripts
 ```
 
-**Upgrade:**
-```bash
-python3 -m pip install --upgrade WebScripts
-```
-
 ## Windows
 
 ```bash
 python -m pip install WebScripts
-```
-
-**Upgrade:**
-```bash
-python -m pip install --upgrade WebScripts
 ```
 
 ### Optional
@@ -66,14 +56,6 @@ python -m pip install --upgrade WebScripts
 To centralize logs in Event Viewer.
 ```bash
 python -m pip install pywin32
-```
-
-## Logs directory
-
-Create a directory named `logs` to launch the *WebScripts Server*.
-
-```bash
-mkdir logs
 ```
 
 ## Start the server
