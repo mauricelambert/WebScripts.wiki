@@ -5,9 +5,12 @@
 ![PyPI - Python Version](https://img.shields.io/pypi/pyversions/WebScripts?color=orange)
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/y/mauricelambert/WebScripts?color=orange)
 ![GitHub top language](https://img.shields.io/github/languages/top/mauricelambert/WebScripts?color=orange)
+![GitHub issues](https://img.shields.io/github/issues/mauricelambert/WebScripts?color=orange)
+![GitHub closed issues](https://img.shields.io/github/issues-closed/mauricelambert/WebScripts?color=orange)
 ![GitHub](https://img.shields.io/github/license/mauricelambert/WebScripts?color=orange)
 ![GitHub repo size](https://img.shields.io/github/repo-size/mauricelambert/WebScripts?color=orange)
 ![Libraries.io SourceRank](https://img.shields.io/librariesio/sourcerank/pypi/webscripts?color=orange)
+[![Compatibility](https://img.shields.io/badge/compatibility-python3.8-orange)](#python38)
 
 # WebScripts
 
