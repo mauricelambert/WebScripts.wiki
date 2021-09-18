@@ -10,7 +10,7 @@
 ![GitHub](https://img.shields.io/github/license/mauricelambert/WebScripts?color=orange)
 ![GitHub repo size](https://img.shields.io/github/repo-size/mauricelambert/WebScripts?color=orange)
 ![Libraries.io SourceRank](https://img.shields.io/librariesio/sourcerank/pypi/webscripts?color=orange)
-[![Compatibility](https://img.shields.io/badge/compatibility-python3.8-orange)](#python38)
+[![Compatibility](https://img.shields.io/badge/compatibility-python3.8-orange)](https://github.com/mauricelambert/WebScripts/wiki/Installation#python38)
 
 # WebScripts
 
@@ -19,18 +19,19 @@ This package implements a web server to run scripts or executables from the comm
 
 ## Goals
 Create a safe, secure and easy way to share console scripts and scripting environnments with your team or people without IT knowledge.
- - secure
-   - [SAST - Static Application Security Testing using bandit](https://github.com/mauricelambert/WebScripts/wiki/Code-Analysis-for-Security)
-   - [Web pentest using Kali Linux Web tools and my little experience in Web Hacking](https://github.com/mauricelambert/WebScripts/wiki/Pentest)
-   - centralization of logs (using Syslog on Linux and Event Viewer on Windows)
-   - easy to update and patch security issues on Linux (critical functions are implemented in Standard Library and are updated with your system) (WebScripts does not require any python package)
-   - easy to deploy securely
+ - Secure
+   - [SAST - Static Application Security Testing](https://github.com/mauricelambert/WebScripts/wiki/Code-Analysis-for-Security) using [bandit](https://mauricelambert.github.io/info/python/code/WebScripts/bandit.txt), semgrep, nuclei, CodeQL and Pycharm Security.
+   - [DAST - Dynamic Application Security Testing](https://github.com/mauricelambert/WebScripts/wiki/Code-Analysis-for-Security) using [ZAP](https://mauricelambert.github.io/info/python/code/WebScripts/ZAP.html) [(Baseline && full scan)](https://github.com/mauricelambert/WebScripts/issues/4) and some Kali Linux tools.
+   - [Web pentest](https://github.com/mauricelambert/WebScripts/wiki/Pentest) using Kali Linux Web tools and my little experience in Web Hacking. Tools are [skipfish](https://mauricelambert.github.io/info/python/code/WebScripts/skipfish/index.html), [nikto](https://mauricelambert.github.io/info/python/code/WebScripts/nikto.html), [dirb](https://mauricelambert.github.io/info/python/code/WebScripts/dirb.txt) and [whatwheb](https://mauricelambert.github.io/info/python/code/WebScripts/whatweb.json).
+   - Centralization of logs (using Syslog on Linux and Event Viewer on Windows)
+   - Easy to update and patch security issues on Linux (critical functions are implemented in Standard Library and are updated with your system) (WebScripts does not require any python package)
+   - Easy to deploy securely
      - [Apache and mod_wsgi](https://github.com/mauricelambert/WebScripts/wiki/Deployment#apache-using-wsgi-mod)
-     - [nginx HTTPS proxy](https://github.com/mauricelambert/WebScripts/wiki/Deployment#nginx---as-a-proxy-https)
-   - easy to configure securely [(read the documentation)](https://github.com/mauricelambert/WebScripts/wiki/)
+     - [Nginx as HTTPS proxy](https://github.com/mauricelambert/WebScripts/wiki/Deployment#nginx---as-a-proxy-https)
+   - Easy to configure securely [(read the documentation)](https://github.com/mauricelambert/WebScripts/wiki/)
      - INI/CFG syntax
      - JSON syntax
-   - [unittest](#run-tests)
+   - [Unittest](https://github.com/mauricelambert/WebScripts/wiki/Development-and-Administration-Tools#unittest)
 
 # Installation
 
