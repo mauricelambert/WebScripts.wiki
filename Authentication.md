@@ -9,8 +9,8 @@ The authentication script should follow certain rules.
 Usages should contain a similar message:
 ```text
 USAGES:
-	authentication --api-key [APIKEY required string]
-	authentication --username [USERNAME required string] --password [PASSWORD required string]
+    authentication --api-key [APIKEY required string]
+    authentication --username [USERNAME required string] --password [PASSWORD required string]
 ```
 
 To authenticate a API client the *WebScripts Server* call the authentication script with `--api-key` argument or `--username` and `--password` arguments.
