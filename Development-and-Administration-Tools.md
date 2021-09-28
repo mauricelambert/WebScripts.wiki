@@ -2,9 +2,9 @@
 
 ## Notifications
 
-To configure the email notification read the [documentation for email notification](https://github.com/mauricelambert/WebScripts/wiki/Server-Configuration#server-configuration).
+To configure the email notification read the [documentation for email notification](https://webscripts.readthedocs.io/en/latest/Server_Configuration/#server-configuration) ([wiki](https://github.com/mauricelambert/WebScripts/wiki/Server-Configuration#server-configuration)).
 
-For temp configuration or tests i recommend to use [command line arguments](https://github.com/mauricelambert/WebScripts/wiki/Usages#smtp).
+For temp configuration or tests i recommend to use [command line arguments](https://webscripts.readthedocs.io/en/latest/Usages/#smtp) ([wiki](https://github.com/mauricelambert/WebScripts/wiki/Usages#smtp)).
 
 ## Debug the Content Security Policy
 
@@ -24,14 +24,14 @@ python -m unittest discover -s test -p Test*.py -v
 
 | File          | Statements | missing | coverage |
 |---------------|------------|---------|----------|
-| WebScripts.py | 498        | 4       | 99%      |
-| utils.py      | 297        | 7       | 98%      |
+| WebScripts.py | 509        | 4       | 99%      |
+| utils.py      | 295        | 7       | 98%      |
 | Errors.py     | 27         | 0       | 100%     |
 
 
 ### Hardening audit
 
-Hardening test is coming.
+The hardening audit is performed when WebScripts server starts. The audit report is written in `audit.html`, `audit.json` and `audit.txt` and emailed to Administrators.
 
 ### Functional tests and WebScripts pentest tool
 
