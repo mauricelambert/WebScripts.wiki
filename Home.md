@@ -1,3 +1,7 @@
+![WebScripts Logo](https://mauricelambert.github.io/info/python/code/WebScripts/small_logo.png)
+
+# WebScripts
+
 ![PyPI](https://img.shields.io/pypi/v/WebScripts?color=orange)
 [![Downloads](https://static.pepy.tech/personalized-badge/webscripts?period=total&units=international_system&left_color=grey&right_color=orange&left_text=Downloads)](https://pepy.tech/project/webscripts)
 ![GitHub branch checks state](https://img.shields.io/github/checks-status/mauricelambert/WebScripts/main?color=orange)
@@ -12,8 +16,6 @@
 ![Libraries.io SourceRank](https://img.shields.io/librariesio/sourcerank/pypi/webscripts?color=orange)
 [![Compatibility](https://img.shields.io/badge/compatibility-python3.8-orange)](https://github.com/mauricelambert/WebScripts/wiki/Installation#python38)
 [![Containers](https://img.shields.io/badge/containers-docker-orange)](https://github.com/mauricelambert/WebScriptsContainers)
-
-# WebScripts
 
 ## Description
 This tools run scripts and display the result in a Web Interface.
