@@ -55,6 +55,8 @@ Create a safe, secure and easy way to share console scripts and scripting enviro
         - MacOS && python 3.10
         - MacOS && python 3.9
         - MacOS && python 3.8
+    - Javascript parser and formatter for `text`, `json` and `csv` content type (XSS protection)
+    - XSS active protection for `html` content type based on user inputs analysis and script outputs
  - Customizable
     - [Authentication](https://webscripts.readthedocs.io/en/latest/Authentication/) ([wiki](https://github.com/mauricelambert/WebScripts/wiki/Authentication)) - [example](https://webscripts.readthedocs.io/en/latest/Add_Script/#build-the-script) ([wiki](https://github.com/mauricelambert/WebScripts/wiki/Add-Script#build-the-script))
     - Web Interface: HTML, CSS and JS [files](https://webscripts.readthedocs.io/en/latest/WEB_Interface/) ([wiki](https://github.com/mauricelambert/WebScripts/wiki/WEB-Interface))
