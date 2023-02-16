@@ -1,6 +1,7 @@
 # Deployment
 
 I propose two complete and secure deployment solutions:
+
  - WebScripts with Apache and mod_wsgi
  - WebScripts with Nginx as HTTPS proxy
 
@@ -17,32 +18,30 @@ Containers contain complete deployment solutions and are hardened.
 
 ## Python virtual environment
 
-### Linux
+### Linux (Debian)
 
 ```bash
 sudo apt update
 sudo apt upgrade
 sudo apt install python3-venv
 
-python3 -m venv WebScripts
-cd WebScripts
-source bin/activate
-
-mkdir logs
-
-chmod -R 600 /path/to/virtualenv/lib/python3.9/site-packages/WebScripts/
-chmod -R 600 logs
-find /path/to/virtualenv/lib/python3.9/site-packages/WebScripts/ -type d -exec chmod 700 {} +
-chmod 700 logs
+python3 -m venv WebScripts        # Make a virtual environment for WebScripts
+source WebScripts/bin/activate    # Activate your virtual environment
+sudo WebScripts/bin/python3 -m pip install --use-pep517 WebScripts     # Install WebScripts using setup.py with pip
+sudo WebScripts/bin/python3 -m WebScripts.harden -p '<my admin password>' -o '<my webscripts user>' -d 'WebScripts/'  # Harden default configurations
+cd WebScripts                     # Use your virtual environment to start WebScripts
+WebScripts                        # Start WebScripts server for demonstration (for production see deployment documentation)
 ```
 
 ### Windows
 
 ```bash
-python -m venv WebScripts
-cd WebScripts
-Scripts\activate
-python -m pip install WebScripts --install-option "--admin-password=<your password>" --install-option "--directory=<directory>"
+python -m venv WebScripts        # Make a virtual environment for WebScripts
+WebScripts/Scripts/activate    # Activate your virtual environment
+WebScripts/Scripts/python -m pip install --use-pep517 WebScripts     # Install WebScripts using setup.py with pip
+WebScripts/Scripts/python -m WebScripts.harden -p '<my admin password>' -o '' -d 'WebScripts/'  # Harden default configurations
+cd WebScripts                     # Use your virtual environment to start WebScripts
+WebScripts                        # Start WebScripts server for demonstration (for production see deployment documentation)
 ```
 
 ## Web Server (Using Debian)
@@ -53,7 +52,13 @@ python -m pip install WebScripts --install-option "--admin-password=<your passwo
 
 ```bash
 useradd --system --no-create-home --shell /bin/false WebScripts
-python3 -m pip install WebScripts --install-option "--admin-password=<your password>" --install-option "--owner=WebScripts"  --install-option "--directory=<directory>"
+
+python3 -m venv WebScripts        # Make a virtual environment for WebScripts
+source WebScripts/bin/activate    # Activate your virtual environment
+sudo WebScripts/bin/python3 -m pip install --use-pep517 WebScripts     # Install WebScripts using setup.py with pip
+sudo WebScripts/bin/python3 -m WebScripts.harden -p '<my admin password>' -o 'WebScripts' -d 'WebScripts/'  # Harden default configurations
+cd WebScripts                     # Use your virtual environment to start WebScripts
+WebScripts                        # Start WebScripts server for demonstration (for production see deployment documentation)
 
 nano /lib/systemd/system/WebScripts.service
 ```
@@ -122,6 +127,7 @@ server {
 ```
 
 Add `WebScripts.conf` in `nginx.conf` (in *section* named `http`) and comment defaults configurations:
+
 ```bash
 sudo nano /etc/nginx/nginx.conf
 ```
@@ -133,6 +139,7 @@ include /etc/nginx/sites-available/WebScripts.conf;
 ```
 
 Restart nginx:
+
 ```bash
 sudo systemctl restart nginx
 ```
@@ -145,10 +152,14 @@ sudo systemctl restart nginx
 sudo apt install libexpat1
 sudo apt install apache2 apache2-utils ssl-cert libapache2-mod-wsgi-py3
 
-python3 -m pip install WebScripts --install-option "--admin-password=<your password>" --install-option "--owner=www-data" --install-option "--directory=<directory>"
-
 sudo mkdir /var/www/WebScripts
-sudo chown -R www-data:www-data /var/www/WebScripts
+
+python3 -m venv WebScripts        # Make a virtual environment for WebScripts
+source WebScripts/bin/activate    # Activate your virtual environment
+sudo WebScripts/bin/python3 -m pip install --use-pep517 WebScripts     # Install WebScripts using setup.py with pip
+sudo WebScripts/bin/python3 -m WebScripts.harden -p '<my admin password>' -o 'www-data' -d '/var/www/WebScripts/'  # Harden default configurations
+cd WebScripts                     # Use your virtual environment to start WebScripts
+WebScripts                        # Start WebScripts server for demonstration (for production see deployment documentation)
 ```
 
 #### Configure Apache
@@ -159,11 +170,9 @@ sudo chmod 600 /path/to/virtualenv/bin/wsgi.py
 sudo chown www-data:www-data /path/to/virtualenv/bin/activate_this.py
 sudo chmod 600 /path/to/virtualenv/bin/activate_this.py
 
-sudo mkdir /var/www/WebScripts/logs
 sudo touch /var/www/WebScripts/logs/apache-errors.logs
 sudo touch /var/www/WebScripts/logs/apache-custom.logs
 sudo touch /var/www/WebScripts/logs/root.logs
-sudo chown -R www-data:www-data /var/www/WebScripts/logs
 
 sudo apt install openssl
 openssl req -newkey rsa:4096 -x509 -sha256 -days 3650 -nodes -out WebScripts.crt -keyout WebScripts.pem
@@ -228,66 +237,108 @@ sudo systemctl restart apache2
 >> This script can be customized (examples: to generate WebScripts configurations)
 
 ```python
-#!/path/to/virtualenv/bin/python3
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 
-from os import path, chdir
-chdir('/path/to/virtualenv/')
+###################
+#    This tool runs CLI scripts and displays output in a Web Interface.
+#    Copyright (C) 2021, 2022, 2023  Maurice Lambert
 
-activator = '/path/to/virtualenv/bin/activate_this.py'
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License as published by
+#    the Free Software Foundation, either version 3 of the License, or
+#    (at your option) any later version.
+
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+
+#    You should have received a copy of the GNU General Public License
+#    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+###################
+
+"""
+This tool runs CLI scripts and displays output in a Web Interface.
+"""
+
+__version__ = "1.0.1"
+__author__ = "Maurice Lambert"
+__author_email__ = "mauricelambert434@gmail.com"
+__maintainer__ = "Maurice Lambert"
+__maintainer_email__ = "mauricelambert434@gmail.com"
+__description__ = (
+    "This tool runs CLI scripts and displays output in a Web Interface."
+)
+__license__ = "GPL-3.0 License"
+__url__ = "https://github.com/mauricelambert/WebScripts"
+
+copyright = """
+WebScripts  Copyright (C) 2021, 2022, 2023  Maurice Lambert
+This program comes with ABSOLUTELY NO WARRANTY.
+This is free software, and you are welcome to redistribute it
+under certain conditions.
+"""
+license = __license__
+__copyright__ = copyright
+
+print(copyright)
+
+from os.path import join, dirname
+from typing import List
+import atexit
+
+activator = join(dirname(__file__), "activate_this.py")
+
 with open(activator) as f:
-    exec(f.read(), {'__file__': activator})
+    exec(f.read(), {"__file__": activator})  # nosec # nosemgrep
 
 from WebScripts.WebScripts import (
-    server_path, 
-    Configuration, 
-    get_server_config, 
-    add_configuration,
-    logs_configuration,
     Server,
     configure_logs_system,
     send_mail,
     hardening,
     Logs,
+    logger_debug,
+    logger_info,
+    logger_warning,
+    prepare_server,
 )
-from typing import List
-import logging
-import atexit
+
 
 class Paths:
 
-    """This class define configuration files."""
+    """
+    This class define configuration files.
+    """
 
     def __init__(self, config_cfg: List[str], config_json: List[str]):
         self.config_cfg = config_cfg
         self.config_json = config_json
 
+
 configure_logs_system()
+
 paths = Paths([], [])
 
-configuration = Configuration()
-for config in get_server_config(paths):
-    configuration = add_configuration(configuration, config)
+server, _ = prepare_server()
 
-logs_configuration(configuration)
-
-configuration.set_defaults()
-configuration.check_required()
-configuration.get_unexpecteds()
-configuration.build_types()
-
-server = Server(configuration)
-
+logger_debug("Trying to send email notification...")
 send_mail(
-    configuration, f"Server is up on http://{server.interface}:{server.port}/."
+    server.configuration, f"Server is up on http://{server.interface}:{server.port}/."
 )
 
+logger_debug("Configure email notification on server exit...")
 atexit.register(
-    send_mail, 
-    configuration, 
-    f"Server is down on http://{server.interface}:{server.port}/."
+    send_mail,
+    server.configuration,
+    f"Server is down on http://{server.interface}:{server.port}/.",
 )
 
-hardening(server, Logs)
+logger_info("WebScripts server hardening audit...")
+hardening(server)
+
+logger_warning("Starting server...")
 application = server.app
 ```
 
@@ -306,14 +357,18 @@ try:
     __file__
 except NameError:
     raise AssertionError(
-        "You must run this like execfile('path/to/active_this.py', dict(__file__='path/to/activate_this.py'))")
+        "You must run this like execfile('path/to/active_this.py', dict(__file__='path/to/activate_this.py'))"
+    )
 import sys
 import os
 
 base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-site_packages = os.path.join(base, 'lib', 'python%s' % sys.version[:3], 'site-packages')
+site_packages = os.path.join(
+    base, "lib", "python%s" % ".".join(sys.version.split(".", 2)[:2]), "site-packages"
+)
 prev_sys_path = list(sys.path)
 import site
+
 site.addsitedir(site_packages)
 sys.real_prefix = sys.prefix
 sys.prefix = base
