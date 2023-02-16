@@ -32,9 +32,9 @@ fi
 
 if [ "${1}" == "Admin" ] && [ "${2}" == "Admin" ]
 then
-	echo "{\"ip\":\"${X_REAL_IP}\",\"id\":\"2\",\"name\":\"Admin\",\"groups\":\"50,1000\"}"
+	echo "{\"ip\":\"${REMOTE_IP}\",\"id\":\"2\",\"name\":\"Admin\",\"groups\":\"50,1000\"}"       # you can add 'categories' and 'scripts' permissions and any custom attributes you need in your scripts and modules
 else
-	echo "{\"ip\":\"${X_REAL_IP}\",\"id\":\"0\",\"name\":\"Not Authenticated\",\"groups\":\"0\"}"
+	echo "{\"ip\":\"${REMOTE_IP}\",\"id\":\"0\",\"name\":\"Not Authenticated\",\"groups\":\"0\"}"
 fi
 
 exit 0
@@ -42,7 +42,7 @@ exit 0
 
 ## Add configuration
 
-Two methods can be used to configure a script, using a *specific configuration file* or tha *main configuration file*.
+Two methods can be used to configure a script, using a *specific configuration file* or the *main configuration file*.
 
 ### Specific configuration file
 
@@ -147,7 +147,7 @@ from WebScripts.scripts.uploads.modules.uploads_management import (
 from base64 import b64decode, b64encode
 
 write_file(
-    "\x00string content\xff", # if is binary you can use base64 ou decode it with latin-1
+    "\x00string content\xff", # if is binary you can use base64 or decode it with latin-1
     "my_filename.txt",        # File name
     0,                        # Read access (0 == everyone can read it)
     0,                        # Write access (0 == everyone can write it)
@@ -170,7 +170,7 @@ assert "my_filename.txt" in filenames
 # file is not hidden and not deleted
 
 write_file(
-    content2,                 # if is binary you can use base64 ou decode it with latin-1
+    content2,                 # if is binary you can use base64 or decode it with latin-1
     "my_filename.txt",        # File name
     0,                        # Read access (0 == everyone can read it)
     1000,                     # Write access (1000 == Admin can write it)
